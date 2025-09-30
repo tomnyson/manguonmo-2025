@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV | Lê Hồng Sơn - Full Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* --- CSS Variables for Theming (Light/Dark Mode) --- */
+        :root {
+            --primary-color: #007BFF;
+            --primary-color-light: #e6f2ff;
+            --secondary-color: #333;
+            --text-color: #555;
+            --bg-color: #f9f9f9;
+            --card-bg-color: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --timeline-color: #ccc;
+        }
+
+        body.dark-mode {
+            --primary-color: #0091ff;
+            --primary-color-light: #1a2c40;
+            --secondary-color: #e0e0e0;
+            --text-color: #b0b0b0;
+            --bg-color: #121212;
+            --card-bg-color: #1e1e1e;
+            --border-color: #333;
+            --shadow-color: rgba(0, 0, 0, 0.4);
+            --timeline-color: #555;
+        }
+
+        /* --- General Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background-color: var(--card-bg-color);
+            box-shadow: 0 10px 30px var(--shadow-color);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            transition: background-color 0.3s;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--secondary-color);
+            font-weight: 500;
+        }
+
+        /* --- Scroll Animation (Hidden by default) --- */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Left Sidebar --- */
+        .sidebar {
+            width: 35%;
+            background-color: var(--primary-color-light);
+            padding: 40px;
+            color: var(--secondary-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .profile {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid var(--primary-color);
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+
+        .profile h1 {
+            font-size: 2.2em;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .profile h2 {
+            font-size: 1.3em;
+            font-weight: 300;
+            color: var(--primary-color);
+            height: 30px; /* Reserve space for typing animation */
+        }
+        
+        .typed-cursor {
+            color: var(--primary-color);
+            font-size: 1.3em;
+        }
+
+        .sidebar-section {
+            margin-top: 30px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .contact-info li {
+            list-style: none;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            width: 25px;
+            margin-right: 15px;
+            color: var(--primary-color);
+            font-size: 1.2em;
+            text-align: center;
+        }
+
+        .skills-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skills-list li {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .skills-list li:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0, 123, 255, 0.4);
+        }
+        
+        /* --- Main Content --- */
+        .main-content {
+            width: 65%;
+            padding: 50px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+
+        .summary p {
+            text-align: justify;
+            font-size: 1.05em;
+        }
+
+        /* Experience Timeline */
+        .experience-timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            bottom: 5px;
+            width: 3px;
+            background-color: var(--timeline-color);
+        }
+
+        .job {
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .job::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            border: 3px solid var(--bg-color);
+            transition: background-color 0.3s;
+        }
+
+        .job h4 {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        .company-date {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 5px 0 10px 0;
+            font-style: italic;
+        }
+        .job ul {
+            padding-left: 20px;
+        }
+        .job li {
+            margin-bottom: 8px;
+        }
+
+        /* Projects */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .project-item {
+            background-color: var(--primary-color-light);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .project-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--shadow-color);
+        }
+        .project-item strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: var(--secondary-color);
+        }
+        .project-item ul {
+            list-style: none;
+        }
+        .project-item li {
+            margin-bottom: 8px;
+        }
+        .project-item a {
+            font-weight: 500;
+        }
+        .project-item a::after {
+            content: ' \f35d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            font-size: 0.8em;
+            margin-left: 4px;
+        }
+
+        /* Education */
+        .education-item {
+            padding: 20px;
+            background-color: var(--primary-color-light);
+            border-radius: 8px;
+        }
+        .school {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: var(--secondary-color);
+        }
+        .degree {
+            margin-left: 0;
+            display: block;
+        }
+
+        /* --- Dark Mode Toggle Switch --- */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+        .theme-switch {
+            display: inline-block;
+            height: 24px;
+            position: relative;
+            width: 50px;
+            margin-left: 10px;
+        }
+        .theme-switch input {
+            display: none;
+        }
+        .slider {
+            background-color: #ccc;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            background-color: #fff;
+            bottom: 4px;
+            content: "";
+            height: 16px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 16px;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        .theme-switch-wrapper i {
+            color: var(--secondary-color);
+            transition: color 0.3s;
+        }
+
+
+        /* --- Responsive Design --- */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+                margin: 0;
+                border-radius: 0;
+            }
+            .sidebar, .main-content {
+                width: 100%;
+            }
+            .main-content {
+                padding: 40px 25px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .company-date {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            .theme-switch-wrapper {
+                top: 10px;
+                right: 10px;
+            }
+            .profile h1 {
+                font-size: 1.8em;
+            }
+             .profile h2 {
+                font-size: 1.1em;
+                height: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="profile">
+                <img src="https://avatars.githubusercontent.com/u/10257765?v=4" alt="Lê Hồng Sơn" class="profile-img">
+                <h1>Lê Hồng Sơn</h1>
+                <h2><span id="job-title"></span></h2>
+            </div>
+            
+            <div class="sidebar-section fade-in-section">
+                <h3>Liên Hệ</h3>
+                <ul class="contact-info">
+                    <li><i class="fa-solid fa-envelope"></i><a href="mailto:tabletkindfire@gmail.com">tabletkindfire@gmail.com</a></li>
+                    <li><i class="fa-solid fa-phone"></i><span>0349528472</span></li>
+                    <li><i class="fa-brands fa-linkedin"></i><a href="https://www.linkedin.com/in/tomnyson" target="_blank">linkedin.com/in/tomnyson</a></li>
+                    <li><i class="fa-brands fa-github"></i><a href="https://github.com/tomnyson" target="_blank">github.com/tomnyson</a></li>
+                    <li><i class="fa-solid fa-globe"></i><a href="http://www.tomnysontech.com" target="_blank">tomnysontech.com</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section fade-in-section">
+                <h3>Kỹ Năng</h3>
+                <ul class="skills-list">
+                    <li>JavaScript</li> <li>TypeScript</li> <li>Node.js</li> <li>PHP</li> <li>JAVA</li> <li>C#</li> <li>Python</li>
+                    <li>Express.js</li> <li>Nest.js</li> <li>React.js</li> <li>React Native</li> <li>Laravel</li> <li>Flask</li>
+                    <li>MongoDB</li> <li>MySQL</li> <li>PostgreSQL</li> <li>DynamoDB</li>
+                    <li>AWS</li> <li>Git</li> <li>Docker</li> <li>Redis</li> <li>Elasticsearch</li>
+                    <li>Problem Solving</li> <li>Teamwork</li> <li>Time Management</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="theme-switch-wrapper">
+                <i class="fa-solid fa-sun"></i>
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+                <i class="fa-solid fa-moon"></i>
+            </div>
+
+            <section class="section summary fade-in-section">
+                <h3 class="section-title"><i class="fa-solid fa-user-tie"></i>Tóm Tắt</h3>
+                <p>
+                    Lập trình viên Full Stack với 8 năm kinh nghiệm thiết kế, phát triển và bảo trì các ứng dụng web. Chuyên môn xây dựng các hệ thống có khả năng mở rộng cao, an toàn và hiệu suất tốt. Đam mê học hỏi, luôn cập nhật các xu hướng công nghệ mới nhất trong lĩnh vực phát triển web.
+                </p>
+            </section>
+
+            <section class="section experience fade-in-section">
+                <h3 class="section-title"><i class="fa-solid fa-briefcase"></i>Kinh Nghiệm Làm Việc</h3>
+                <div class="experience-timeline">
+                    <div class="job">
+                        <h4>Fullstack Developer</h4>
+                        <div class="company-date">
+                            <span class="company">Tasselsoftware</span>
+                            <span class="date">Tháng 5, 2019 – Tháng 4, 2023</span>
+                        </div>
+                        <ul>
+                            <li>Thiết kế, phát triển các ứng dụng web có khả năng mở rộng bằng React.js và Node.js.</li>
+                            <li>Hợp tác giải quyết các vấn đề kỹ thuật và cải thiện hiệu suất hệ thống.</li>
+                            <li>Xây dựng các RESTful API sử dụng Node.js và Express.js.</li>
+                            <li>Làm việc với đội DevOps để triển khai ứng dụng lên AWS và Azure bằng Docker.</li>
+                        </ul>
+                    </div>
+                     <div class="job">
+                        <h4>Blockchain Developer</h4>
+                        <div class="company-date">
+                            <span class="company">Bacoor Vietnam</span>
+                            <span class="date">Tháng 8, 2018 – Tháng 10, 2019</span>
+                        </div>
+                        <ul>
+                            <li>Thành thạo Solidity để phát triển hợp đồng thông minh.</li>
+                            <li>Sử dụng Node.js và JavaScript/TypeScript để phát triển backend.</li>
+                            <li>Quen thuộc với hệ điều hành Linux và các kỹ thuật mật mã.</li>
+                        </ul>
+                    </div>
+                     <div class="job">
+                        <h4>PHP Developer</h4>
+                        <div class="company-date">
+                            <span class="company">Vmax</span>
+                            <span class="date">Tháng 4, 2017 – Tháng 6, 2018</span>
+                        </div>
+                        <ul>
+                            <li>Phát triển các giải pháp thương mại điện tử và CMS trên nền tảng Magento.</li>
+                            <li>Tùy chỉnh và triển khai các extension và theme của Magento.</li>
+                            <li>Hướng dẫn và đào tạo các thành viên trong nhóm.</li>
+                        </ul>
+                    </div>
+                     <div class="job">
+                        <h4>PHP Developer</h4>
+                        <div class="company-date">
+                            <span class="company">goodland</span>
+                            <span class="date">Tháng 3, 2016 – Tháng 11, 2016</span>
+                        </div>
+                        <ul>
+                            <li>Viết các chương trình phần mềm từ các thông số kỹ thuật thiết kế.</li>
+                            <li>Đảm bảo tuân thủ các tiêu chuẩn chất lượng mã hóa.</li>
+                            <li>Tham gia vào việc review và tái cấu trúc mã nguồn (refactoring).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section projects fade-in-section">
+                <h3 class="section-title"><i class="fa-solid fa-laptop-code"></i>Dự Án Nổi Bật</h3>
+                <div class="project-grid">
+                    <div class="project-item">
+                        <strong>Dự án đã tham gia</strong>
+                        <ul>
+                            <li><a href="https://www.nagemon.com" target="_blank">nagemon.com</a></li>
+                            <li><a href="https://www.hb-wallet.com" target="_blank">hb-wallet.com</a></li>
+                            <li><a href="https://vmax.vn" target="_blank">vmax.vn</a></li>
+                            <li><a href="https://dev.tasselup.com" target="_blank">dev.tasselup.com</a></li>
+                        </ul>
+                    </div>
+                    <div class="project-item">
+                        <strong>Dự án cá nhân (GitHub)</strong>
+                        <ul>
+                            <li><a href="https://github.com/tomnyson/react-frontend-framework" target="_blank">react-frontend-framework</a></li>
+                            <li><a href="https://github.com/tomnyson/JAVA2_SWING" target="_blank">JAVA2_SWING</a></li>
+                            <li><a href="https://github.com/tomnyson/orbit" target="_blank">orbit (chat P2P)</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section education fade-in-section">
+                <h3 class="section-title"><i class="fa-solid fa-graduation-cap"></i>Học Vấn</h3>
+                 <div class="education-item">
+                     <p class="school">Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM</p>
+                     <p class="date">2011 - 2018</p>
+                     <p class="degree">Cử nhân Công nghệ thông tin</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- 1. Typing Effect ---
+            new Typed('#job-title', {
+                strings: ['Full Stack Developer', 'Node.js Expert', 'Tech Enthusiast'],
+                typeSpeed: 60,
+                backSpeed: 30,
+                backDelay: 2000,
+                startDelay: 500,
+                loop: true,
+                showCursor: true,
+            });
+
+            // --- 2. On-Scroll Fade-In Effect ---
+            const faders = document.querySelectorAll('.fade-in-section');
+            const appearOptions = {
+                threshold: 0.2, // Trigger when 20% of the element is visible
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, appearOptions);
+
+            faders.forEach(fader => {
+                appearOnScroll.observe(fader);
+            });
+
+            // --- 3. Dark Mode Toggle ---
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentTheme = localStorage.getItem('theme');
+
+            if (currentTheme) {
+                document.body.classList.add(currentTheme);
+                if (currentTheme === 'dark-mode') {
+                    themeToggle.checked = true;
+                }
+            }
+
+            themeToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    document.body.classList.add('dark-mode');
+                    localStorage.setItem('theme', 'dark-mode');
+                } else {
+                    document.body.classList.remove('dark-mode');
+                    localStorage.setItem('theme', 'light-mode');
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>

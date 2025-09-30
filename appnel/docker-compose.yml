@@ -1,0 +1,18 @@
+# docker-compose.yml
+services:
+  aapanel:
+    image: aapanel/aapanel:latest   # image community (Ubuntu 20.04 + aaPanel)
+    container_name: aapanel
+    restart: unless-stopped
+    ports:
+      - "7800:7800"    # aaPanel web UI (http://localhost:7800)
+      - "21:21"        # FTP nếu cài thêm trong aaPanel
+      - "80:80"        # Web server HTTP
+      - "443:443"      # Web server HTTPS
+    volumes:
+      - aapanel_data:/www
+      - aapanel_logs:/var/log
+
+volumes:
+  aapanel_data:
+  aapanel_logs:
