@@ -9,7 +9,7 @@
  * - Auto-creates table
  **************************************************/
 session_start();
-
+phpinfo();
 /* ===== DB CONFIG (edit these) ===== */
 $DB_HOST = 'localhost';
 $DB_NAME = 'manguonmo';

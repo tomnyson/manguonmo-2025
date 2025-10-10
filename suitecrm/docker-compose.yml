@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:5.7
+    container_name: suitecrm-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: suitecrm
+      MYSQL_USER: suitecrm
+      MYSQL_PASSWORD: suitecrm
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - suitecrm-net
+
+  suitecrm:
+    image: bitnami/suitecrm
+    container_name: suitecrm-app
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - SUITECRM_DATABASE_HOST=db
+      - SUITECRM_DATABASE_PORT_NUMBER=3306
+      - SUITECRM_DATABASE_NAME=suitecrm
+      - SUITECRM_DATABASE_USER=suitecrm
+      - SUITECRM_DATABASE_PASSWORD=suitecrm
+      - SUITECRM_USERNAME=admin
+      - SUITECRM_PASSWORD=admin123
+      - SUITECRM_EMAIL=admin@example.com
+      - SUITECRM_HOST=suitecrm.local
+    volumes:
+      - suitecrm_data:/bitnami/suitecrm
+    depends_on:
+      - db
+    networks:
+      - suitecrm-net
+
+volumes:
+  db_data:
+  suitecrm_data:
+
+networks:
+  suitecrm-net:
+    driver: bridge
